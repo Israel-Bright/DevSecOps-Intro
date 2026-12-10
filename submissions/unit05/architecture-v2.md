@@ -39,3 +39,22 @@ and validation plan. No mitigation has been implemented.
 Testing included manual basket-access checks and ZAP passive analysis.
 Cross-user basket modification was not tested.
 ZAP alerts require validation and are not proof of successful exploitation.
+
+## Diagram-to-threat mapping
+
+This table connects the diagram's existing flows and components
+to the threat IDs in [the threat register](threat-register.md).
+
+| Diagram flow or component | Related threats | Security concern |
+|---|---|---|
+| Browser → application: HTTP requests | T-02, T-03, T-05, T-06 | Invalid tokens, unauthorized basket changes, excessive requests, and unauthorized privileged operations |
+| Application → browser: HTTP responses | T-01 | Returning another user's basket data |
+| Application → SQLite: queries and updates | T-01, T-03 | Reading or modifying basket records without enforcing ownership |
+| SQLite → application: query results | T-01 | Retrieved basket records must only be returned to their authorized owner |
+| Application: request handling and audit events | T-04 | Actions may lack sufficient audit records to establish who performed them |
+
+T-01 is confirmed by manual testing. T-02 through T-06 remain
+threat hypotheses requiring validation.
+
+The mapping is provided alongside the diagram; the PNG itself
+has not been relabeled.
