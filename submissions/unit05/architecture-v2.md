@@ -1,0 +1,41 @@
+# Lab 5 — Architecture Review
+
+## Deployment
+OWASP Juice Shop v20.0.0 runs locally in the Docker container
+`juice`. Host address `127.0.0.1:3000` maps to container port 3000.
+
+## Architecture diagram
+![Juice Shop architecture](architecture-v2.png)
+
+## Components and data flows
+- User/browser sends HTTP requests, including credentials,
+  basket IDs, and bearer tokens, to the Node.js/Express application.
+- The application returns pages, JSON responses, and authentication tokens.
+- The application uses Sequelize to query and update SQLite.
+- SQLite returns records such as users, products, and baskets.
+
+## Trust boundary
+The browser is outside the Docker container boundary.
+Requests crossing into the application require server-side validation.
+The application and SQLite database are inside the container.
+
+## Storage
+The database file is `/juice-shop/data/juiceshop.sqlite`.
+Docker inspection returned no configured volumes or bind mounts.
+The database therefore resides in the container's writable layer.
+
+## Confirmed security finding
+An authenticated user could retrieve another user's basket by changing
+the basket ID. Bob's token requested `/rest/basket/6` and received
+HTTP 200 with basket 6's contents.
+
+The basket handler queries by basket ID without checking ownership.
+JWT authentication establishes identity but does not enforce basket ownership.
+
+See [the threat register](threat-register.md) for the proposed mitigation
+and validation plan. No mitigation has been implemented.
+
+## Assessment limits
+Testing included manual basket-access checks and ZAP passive analysis.
+Cross-user basket modification was not tested.
+ZAP alerts require validation and are not proof of successful exploitation.
