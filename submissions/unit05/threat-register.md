@@ -46,3 +46,41 @@ They are not confirmed exploits. All mitigations are proposed.
 These results show that the endpoint rejects requests without a token
 but allows an authenticated user to read another user's basket.
 The proposed ownership check has not been implemented or retested.
+
+## Planned cross-user basket modification test — T-03 / I-4
+
+Status: Planned; not performed.
+
+Purpose: Check whether an authenticated user can modify another
+user's basket. The confirmed read-access finding does not establish
+that unauthorized modification is possible.
+
+### Preparation
+- Use Alice and Bob test accounts in the local Juice Shop deployment.
+- Confirm each account's current basket ID.
+- Record Alice's basket contents and quantities before testing.
+
+### Positive test
+As Bob, add a valid product to Bob's own basket.
+
+Expected result: The request succeeds and only Bob's basket changes.
+
+### Negative test
+Repeat the same add-item request using Bob's authentication,
+but replace the BasketId with Alice's basket ID.
+
+Expected result: HTTP 403 or 404, with no change to Alice's basket.
+
+### Verify the outcome
+Using Alice's authenticated session, retrieve her basket again.
+Compare its products and quantities with the recorded baseline.
+A rejection response alone is insufficient: the basket must remain
+unchanged.
+
+### Evidence to capture
+- Request method, endpoint, and payload.
+- Response status and body.
+- Alice's basket before and after the request.
+- Redact authentication tokens from saved evidence.
+
+No result is claimed until this test is executed.
