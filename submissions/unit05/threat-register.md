@@ -33,3 +33,16 @@ They are not confirmed exploits. All mitigations are proposed.
 - T-02 through T-06 are hypotheses, not demonstrated vulnerabilities.
 - ZAP passive alerts are supporting observations requiring investigation.
 - No proposed mitigation has been implemented or retested.
+
+- ## Basket-access test evidence
+
+| Test | Observed result | Screenshot |
+|---|---|---|
+| Bob accesses his own basket, `/rest/basket/7` | HTTP 200 | [Own basket](bob-own-basket-200.webp) |
+| Bob accesses another user's basket, `/rest/basket/6` | HTTP 200 — ownership restriction failed | [Cross-user request](bob-access-alice-basket-200.webp) |
+| Inspect the response returned to Bob | Basket ID 6, UserId 24, and product data returned | [Cross-user response](bob-access-alice-basket-response.webp) |
+| Request `/rest/basket/6` without an authorization token | HTTP 401 — missing authorization header | [No-token request](basket-no-token-401.webp) |
+
+These results show that the endpoint rejects requests without a token
+but allows an authenticated user to read another user's basket.
+The proposed ownership check has not been implemented or retested.
