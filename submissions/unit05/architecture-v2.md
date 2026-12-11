@@ -58,3 +58,15 @@ threat hypotheses requiring validation.
 
 The mapping is provided alongside the diagram; the PNG itself
 has not been relabeled.
+
+## Repository review control — I2
+
+The GitHub repository is governed separately from the runtime
+architecture shown above. The active `main-requires-review` ruleset
+targets `main` with an empty bypass list and requires independent
+approval before merging.
+
+PR #2 was blocked because review requirements were unmet.
+Direct-push rejection and a successful approved merge remain untested.
+
+See [I2 configuration and test evidence](invariants.md).
