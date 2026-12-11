@@ -19,6 +19,10 @@ currently works. Tests marked planned have not been performed.
 - Positive test (pending): Verify that a pull request satisfying all review requirements can merge.
 - Negative test observed: PR #2 displayed "Review required" and "Merging is blocked"; the merge button was disabled.
 - Current evidence: [Blocked merge screenshot](main-review-blocked.png), captured December 11, 2026.
+- Ruleset configuration:
+  - [Active ruleset and empty bypass list](main-ruleset-active.png)
+  - [Main branch target and protections](main-ruleset-target.png)
+  - [Required approval settings](main-ruleset-review.png)
 - Status: Ruleset configured; merge blocking observed. Direct-push rejection and successful approved merge have not yet been tested.
 
 ## I3 — Protected basket requests require valid authentication
