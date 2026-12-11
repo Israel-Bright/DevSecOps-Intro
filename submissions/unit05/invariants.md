@@ -13,14 +13,13 @@ currently works. Tests marked planned have not been performed.
 - Status: Violated; ownership mitigation not implemented.
 
 ## I2 — Changes to main require independent review
-- Enforcement point: GitHub ruleset protecting the main branch.
-- Required control: Require a pull request and approval by another person.
-- Failure behavior: Block direct pushes and unapproved merges.
-- Positive test: An approved pull request can merge.
-- Negative test: Attempt an unapproved change and verify it is blocked.
-- Current evidence: PR #2 exists, but the repository displayed
-  "Your main branch isn't protected."
-- Status: Not enforced; ruleset configuration and testing remain pending.
+- Enforcement point: Active GitHub ruleset `main-requires-review`, targeting `main`, with an empty bypass list.
+- Required control: Require a pull request and one approving review from a reviewer with write access. Dismiss stale approvals and require approval of the latest reviewable push by someone other than the last pusher.
+- Failure behavior: Block direct pushes and merges that do not satisfy the review requirements.
+- Positive test (pending): Verify that a pull request satisfying all review requirements can merge.
+- Negative test observed: PR #2 displayed "Review required" and "Merging is blocked"; the merge button was disabled.
+- Current evidence: [Blocked merge screenshot](main-review-blocked.png), captured December 11, 2026.
+- Status: Ruleset configured; merge blocking observed. Direct-push rejection and successful approved merge have not yet been tested.
 
 ## I3 — Protected basket requests require valid authentication
 - Enforcement point: Express authentication middleware.
