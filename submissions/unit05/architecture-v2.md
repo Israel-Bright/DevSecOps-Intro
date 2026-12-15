@@ -70,3 +70,17 @@ PR #2 was blocked because review requirements were unmet.
 Direct-push rejection and a successful approved merge remain untested.
 
 See [I2 configuration and test evidence](invariants.md).
+
+## Native threat models and analysis
+
+- [Threat Dragon model](models/threat-dragon-unit05.json)
+- [Threat Dragon diagram](models/threat-dragon-unit05.png)
+- [Threagile model](models/threagile-unit05.yaml)
+- [Threagile results and interpretation](models/threagile-analysis.md)
+- [Model scope and assumptions](models/model-notes.md)
+
+The Threat Dragon model was opened in the web application,
+and its diagram and six threat entries were checked.
+T-01 is confirmed by manual testing; T-02 through T-06
+remain hypotheses requiring validation. Automated findings
+are candidates for investigation, not confirmed exploits.
