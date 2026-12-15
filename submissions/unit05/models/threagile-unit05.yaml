@@ -1,0 +1,280 @@
+threagile_version: 1.0.0
+title: Israel Imhomoh — Juice Shop local runtime
+date: '2026-12-14'
+author:
+  name: Israel Imhomoh
+management_summary_comment: Reconstructed from observed lab evidence. T-01 cross-user
+  basket read confirmed. All automated risks are hypotheses, not exploit evidence.
+  No ownership mitigation implemented. CIA ratings and unverified boolean controls
+  are conservative modeling assumptions; see model-notes.md.
+business_criticality: important
+business_overview:
+  description: Local deliberately vulnerable training application; no production claims.
+  images: []
+technical_overview:
+  description: 'Browser -> HTTP localhost:3000 -> Node.js/Express v20.0.0 in Docker
+    juice -> in-process SQLite file /juice-shop/data/juiceshop.sqlite. No configured
+    mounts, reverse proxy or demonstrated webhook. GitHub review control documented
+    separately; PR #2 merged after approval.'
+  images: []
+questions:
+  Are stored data encrypted at rest?: Unverified; conservatively modeled as none.
+  Are invalid/expired JWTs rejected?: Not tested; missing token returned 401.
+  Are mutations ownership-checked and audited?: Not tested.
+  Are pipeline and registry paths reconciled with Units 2–4?: Not yet assessed in
+    this runtime model.
+abuse_cases:
+  T-01 Cross-user basket read: 'CONFIRMED: Bob could read basket 6 (UserId 24) with
+    his token; his own basket was 7. GET /rest/basket/6 returned 200 and contents.
+    Missing-token request returned 401. Ownership mitigation has not been implemented.'
+  T-02 Invalid or expired token accepted: 'HYPOTHESIS: invalid, forged, or expired
+    JWT may be accepted. Only missing-token rejection (401) and valid-token access
+    were observed.'
+  T-03 Cross-user basket modification: 'HYPOTHESIS: Bob may modify Alice''s basket
+    by changing resource identifiers. Unauthorized read does not prove unauthorized
+    write.'
+  T-04 Insufficient security audit trail: 'HYPOTHESIS: basket changes and authorization
+    failures may lack attributable audit events. Audit coverage has not been assessed.'
+  T-05 Excessive requests exhaust resources: 'HYPOTHESIS: repeated or expensive requests
+    may exhaust local application resources. Rate limits and resource limits have
+    not been tested.'
+  T-06 Unauthorized privileged operation: 'HYPOTHESIS: an ordinary user may reach
+    privileged operations. An endpoint name alone does not establish this finding.'
+security_requirements:
+  Basket ownership: 'I1: enforce ownership on all basket operations; currently violated
+    by confirmed read finding.'
+  Authentication: 'I3: reject missing, tampered and expired tokens. Missing-token
+    rejection observed only.'
+  Mutation integrity: 'I4: validate input and enforce ownership before modifying state.'
+  Loopback exposure: 'I5: keep local port mapped to 127.0.0.1; binding observed; remote
+    access test not run.'
+tags_available:
+- docker
+- nodejs
+- sqlite
+- local
+- assumption
+data_assets:
+  Accounts:
+    id: accounts
+    description: User identity and credential records.
+    usage: business
+    tags: []
+    origin: Lab application or user
+    owner: Israel Imhomoh
+    quantity: few
+    confidentiality: confidential
+    integrity: important
+    availability: operational
+    justification_cia_rating: Conservative lab assessment; no production classification
+      asserted.
+  Baskets:
+    id: baskets
+    description: Basket contents and ownership; confirmed cross-user disclosure.
+    usage: business
+    tags: []
+    origin: Lab application or user
+    owner: Israel Imhomoh
+    quantity: few
+    confidentiality: confidential
+    integrity: important
+    availability: operational
+    justification_cia_rating: Conservative lab assessment; no production classification
+      asserted.
+  Products:
+    id: products
+    description: Public product catalog.
+    usage: business
+    tags: []
+    origin: Lab application or user
+    owner: Israel Imhomoh
+    quantity: few
+    confidentiality: public
+    integrity: important
+    availability: operational
+    justification_cia_rating: Conservative lab assessment; no production classification
+      asserted.
+  Tokens:
+    id: tokens
+    description: Bearer authentication tokens; never include actual token values in
+      evidence.
+    usage: business
+    tags: []
+    origin: Lab application or user
+    owner: Israel Imhomoh
+    quantity: few
+    confidentiality: confidential
+    integrity: important
+    availability: operational
+    justification_cia_rating: Conservative lab assessment; no production classification
+      asserted.
+technical_assets:
+  User Browser:
+    id: browser
+    description: Local user-controlled browser; hardware type assumed, not inspected.
+      Tokens stored by client assumed.
+    type: external-entity
+    usage: business
+    used_as_client_by_human: true
+    out_of_scope: false
+    justification_out_of_scope: ''
+    size: application
+    technology: browser
+    tags:
+    - local
+    internet: false
+    machine: physical
+    encryption: none
+    owner: Israel Imhomoh
+    confidentiality: confidential
+    integrity: important
+    availability: operational
+    justification_cia_rating: Lab assessment. Hardware, encryption, redundancy and
+      tenancy booleans are modeling assumptions where unverified.
+    multi_tenant: false
+    redundant: false
+    custom_developed_parts: false
+    data_assets_processed:
+    - accounts
+    - baskets
+    - products
+    - tokens
+    data_assets_stored:
+    - tokens
+    data_formats_accepted:
+    - json
+    communication_links:
+      Local HTTP requests and responses:
+        target: juice-shop
+        description: 127.0.0.1:3000; protected basket route requires bearer token.
+          Authorization none models confirmed absent basket ownership enforcement,
+          not every route. Public/login routes are represented by this aggregated
+          link.
+        protocol: http
+        authentication: token
+        authorization: none
+        tags: []
+        vpn: false
+        ip_filtered: false
+        readonly: false
+        usage: business
+        data_assets_sent:
+        - accounts
+        - tokens
+        - baskets
+        data_assets_received:
+        - tokens
+        - baskets
+        - products
+  Juice Shop Application:
+    id: juice-shop
+    description: Juice Shop v20.0.0 Node.js/Express; container juice.
+    type: process
+    usage: business
+    used_as_client_by_human: false
+    out_of_scope: false
+    justification_out_of_scope: ''
+    size: application
+    technology: web-application
+    tags:
+    - local
+    internet: false
+    machine: container
+    encryption: none
+    owner: Israel Imhomoh
+    confidentiality: confidential
+    integrity: important
+    availability: operational
+    justification_cia_rating: Lab assessment. Hardware, encryption, redundancy and
+      tenancy booleans are modeling assumptions where unverified.
+    multi_tenant: false
+    redundant: false
+    custom_developed_parts: true
+    data_assets_processed:
+    - accounts
+    - baskets
+    - products
+    - tokens
+    data_assets_stored: []
+    data_formats_accepted:
+    - json
+    communication_links:
+      SQLite API:
+        target: sqlite
+        description: 'Sequelize in-process SQLite read/write. No network listener.
+          Authorization modeled none: ownership must be checked by app.'
+        protocol: local-file-access
+        authentication: none
+        authorization: none
+        tags: []
+        vpn: false
+        ip_filtered: false
+        readonly: false
+        usage: business
+        data_assets_sent:
+        - accounts
+        - baskets
+        - products
+        data_assets_received:
+        - accounts
+        - baskets
+        - products
+  SQLite File:
+    id: sqlite
+    description: Embedded SQLite file in same container writable layer; no network
+      database service. At-rest encryption unverified; none is conservative.
+    type: datastore
+    usage: business
+    used_as_client_by_human: false
+    out_of_scope: false
+    justification_out_of_scope: ''
+    size: component
+    technology: local-file-system
+    tags:
+    - local
+    internet: false
+    machine: container
+    encryption: none
+    owner: Israel Imhomoh
+    confidentiality: confidential
+    integrity: important
+    availability: operational
+    justification_cia_rating: Lab assessment. Hardware, encryption, redundancy and
+      tenancy booleans are modeling assumptions where unverified.
+    multi_tenant: false
+    redundant: false
+    custom_developed_parts: false
+    data_assets_processed:
+    - accounts
+    - baskets
+    - products
+    data_assets_stored:
+    - accounts
+    - baskets
+    - products
+    data_formats_accepted:
+    - file
+    communication_links: {}
+trust_boundaries:
+  Docker container juice:
+    id: docker-juice
+    description: Observed single application container, with SQLite file inside. Browser
+      outside.
+    type: execution-environment
+    tags:
+    - docker
+    technical_assets_inside:
+    - juice-shop
+    - sqlite
+    trust_boundaries_nested: []
+shared_runtimes:
+  Juice container:
+    id: juice-runtime
+    description: Node process and embedded SQLite share the container execution environment.
+    tags:
+    - docker
+    technical_assets_running:
+    - juice-shop
+    - sqlite
+individual_risk_categories: {}
+risk_tracking: {}

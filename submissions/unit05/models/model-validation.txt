@@ -1,0 +1,6 @@
+Threat Dragon: PASS
+Threagile: PASS
+Threat Dragon references: PASS; 3 nodes, 4 flows, 1 boundary, 6 threats.
+Threagile engine: PASS (exit 0); 12 risk instances generated; two shadow-rule warnings retained.
+Threat Dragon GUI import/render: NOT YET VERIFIED.
+Threagile data/asset/boundary references: PASS.
