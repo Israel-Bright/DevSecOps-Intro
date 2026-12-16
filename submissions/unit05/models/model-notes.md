@@ -4,7 +4,7 @@ Prepared for Israel Imhomoh, 2026-12-14. These models reconstruct the documented
 
 ## Files and next steps
 
-- `threat-dragon-unit05.json`: editable Threat Dragon v2 model, based on the user's original 2.6.2 file and the official v2 example. Open it as a local model in Threat Dragon. Check the layout and six threats, then save/export a diagram from the application. Schema validation is not a substitute for verifying the UI import.
+- `threat-dragon-unit05.json`: editable Threat Dragon v2 model. On December 15, 2026, I opened it in the Threat Dragon web application, checked the diagram layout and all six threat entries, and exported [the diagram](threat-dragon-unit05.png). This verifies the UI import and rendering; it does not validate the threat hypotheses or mitigation effectiveness.
 - `threagile-unit05.yaml`: model-as-code for the same runtime. Use the analysis output and its limitations when updating the threat register.
 - `model-validation.txt`: schema checks and internal-reference checks performed during preparation.
 
