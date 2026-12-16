@@ -67,7 +67,10 @@ targets `main` with an empty bypass list and requires independent
 approval before merging.
 
 PR #2 was blocked because review requirements were unmet.
-Direct-push rejection and a successful approved merge remain untested.
+PR #2 successfully merged into main after independent approval on
+December 14, 2026 (merge commit d362132). Both merge blocking and
+a successful approved merge have been observed. Direct-push
+rejection remains untested.
 
 See [I2 configuration and test evidence](invariants.md).
 
