@@ -16,14 +16,15 @@ currently works. Tests marked planned have not been performed.
 - Enforcement point: Active GitHub ruleset `main-requires-review`, targeting `main`, with an empty bypass list.
 - Required control: Require a pull request and one approving review from a reviewer with write access. Dismiss stale approvals and require approval of the latest reviewable push by someone other than the last pusher.
 - Failure behavior: Block direct pushes and merges that do not satisfy the review requirements.
-- Positive test (pending): Verify that a pull request satisfying all review requirements can merge.
+- Positive test observed: PR #2 merged into main after independent approval from a reviewer with write access on December 14, 2026 (merge commit d362132).
 - Negative test observed: PR #2 displayed "Review required" and "Merging is blocked"; the merge button was disabled.
 - Current evidence: [Blocked merge screenshot](main-review-blocked.png), captured December 11, 2026.
 - Ruleset configuration:
   - [Active ruleset and empty bypass list](main-ruleset-active.png)
   - [Main branch target and protections](main-ruleset-target.png)
   - [Required approval settings](main-ruleset-review.png)
-- Status: Ruleset configured; merge blocking observed. Direct-push rejection and successful approved merge have not yet been tested.
+- Status: Ruleset configured; both merge blocking and a successful approved merge observed. Direct-push rejection remains untested.
+- Successful merge evidence: [Merged PR #2](https://github.com/Israel-Bright/DevSecOps-Intro/pull/2).
 
 ## I3 — Protected basket requests require valid authentication
 - Enforcement point: Express authentication middleware.
