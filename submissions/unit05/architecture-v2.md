@@ -56,8 +56,10 @@ to the threat IDs in [the threat register](threat-register.md).
 T-01 is confirmed by manual testing. T-02 through T-06 remain
 threat hypotheses requiring validation.
 
-The mapping is provided alongside the diagram; the PNG itself
-has not been relabeled.
+The original architecture-v2.png is retained above. The
+[Threat Dragon diagram](models/threat-dragon-unit05.png)
+labels flows F1–F4 with their related threat IDs.
+The table also maps the application's audit concern to T-04.
 
 ## Repository review control — I2
 
