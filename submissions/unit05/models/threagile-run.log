@@ -1,0 +1,2 @@
+WARNING: script risk rule "accidental-secret-leak" shadows built-in risk rule
+WARNING: script risk rule "accidental-secret-leak" shadows built-in risk rule

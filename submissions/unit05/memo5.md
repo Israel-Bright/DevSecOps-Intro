@@ -72,9 +72,11 @@ For invariant I2, I configured the active `main-requires-review`
 ruleset to protect `main`, require an independent approving review,
 and require approval of the latest reviewable push. PR #2 displayed
 “Review required” and “Merging is blocked,” demonstrating merge
-blocking when review requirements were unmet. Direct-push rejection
-and a successful approved merge remain untested. Configuration and
-blocked-merge screenshots are linked in [invariants.md](invariants.md).
+blocking when review requirements were unmet. PR #2 then successfully
+merged into main after independent approval on December 14, 2026
+(merge commit d362132), confirming the positive merge test.
+Direct-push rejection remains untested. Supporting evidence is
+linked in [invariants.md](invariants.md).
 
 ZAP passive analysis provides additional observations for investigation.
 Its alerts are not proof of exploitation and do not replace the

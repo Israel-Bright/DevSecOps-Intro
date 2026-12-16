@@ -56,8 +56,10 @@ to the threat IDs in [the threat register](threat-register.md).
 T-01 is confirmed by manual testing. T-02 through T-06 remain
 threat hypotheses requiring validation.
 
-The mapping is provided alongside the diagram; the PNG itself
-has not been relabeled.
+The original architecture-v2.png is retained above. The
+[Threat Dragon diagram](models/threat-dragon-unit05.png)
+labels flows F1–F4 with their related threat IDs.
+The table also maps the application's audit concern to T-04.
 
 ## Repository review control — I2
 
@@ -67,6 +69,23 @@ targets `main` with an empty bypass list and requires independent
 approval before merging.
 
 PR #2 was blocked because review requirements were unmet.
-Direct-push rejection and a successful approved merge remain untested.
+PR #2 successfully merged into main after independent approval on
+December 14, 2026 (merge commit d362132). Both merge blocking and
+a successful approved merge have been observed. Direct-push
+rejection remains untested.
 
 See [I2 configuration and test evidence](invariants.md).
+
+## Native threat models and analysis
+
+- [Threat Dragon model](models/threat-dragon-unit05.json)
+- [Threat Dragon diagram](models/threat-dragon-unit05.png)
+- [Threagile model](models/threagile-unit05.yaml)
+- [Threagile results and interpretation](models/threagile-analysis.md)
+- [Model scope and assumptions](models/model-notes.md)
+
+The Threat Dragon model was opened in the web application,
+and its diagram and six threat entries were checked.
+T-01 is confirmed by manual testing; T-02 through T-06
+remain hypotheses requiring validation. Automated findings
+are candidates for investigation, not confirmed exploits.
