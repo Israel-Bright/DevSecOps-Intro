@@ -89,3 +89,14 @@ and its diagram and six threat entries were checked.
 T-01 is confirmed by manual testing; T-02 through T-06
 remain hypotheses requiring validation. Automated findings
 are candidates for investigation, not confirmed exploits.
+
+The trap in Unit 14 is:
+Group of answer choices
+
+Injecting too severe a compromise
+
+Reaching restoration quickly by skipping preservation
+
+Choosing the wrong severity
+
+Omitting the timeline

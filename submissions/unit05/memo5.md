@@ -2,10 +2,9 @@
 
 **Author:** Israel Imhomoh  
 **System:** Local Docker deployment of OWASP Juice Shop  
-**Date:** December 11, 2026
+**Date:** December 13, 2026
 
 ## Different purposes
-
 OWASP SAMM places Threat Assessment and Secure Architecture within
 the Design business function. Threat Assessment identifies risks,
 possible attacks, and their consequences. Secure Architecture
@@ -17,7 +16,6 @@ specific ways a system could be abused. Secure architecture turns
 security requirements into consistent controls and enforcement points.
 
 ## Threat assessment example: unauthorized basket access
-
 My basket tests demonstrated a concrete authorization failure.
 Bob could access his own basket at `/rest/basket/7`, but requesting
 `/rest/basket/6` with Bob's authentication also returned HTTP 200.
@@ -35,7 +33,6 @@ The negative test exposed the difference between identifying a user
 and authorizing access to a particular resource.
 
 ## Secure architecture example: consistent ownership enforcement
-
 Secure architecture asks where basket ownership must be enforced
 and how to make that enforcement consistent across operations.
 The proposed design requires server-side authorization before
@@ -54,7 +51,6 @@ This is a proposed design improvement. Cross-user basket modification
 has not been tested, and no ownership mitigation has been implemented.
 
 ## Evidence, invariants, and validation
-
 The architecture diagram documents the browser, Node.js/Express
 application, SQLite database, and Docker boundary. The accompanying
 mapping links its flows and components to the threat register.
@@ -83,22 +79,19 @@ Its alerts are not proof of exploitation and do not replace the
 manual authorization tests.
 
 ## Peer review and remaining work
-
 Reviewer thompmic recommended connecting diagram flows to threat IDs
 and expanding the cross-user modification test plan. I addressed these
 through a mapping table and a plan containing positive and negative
 tests, expected outcomes, and before-and-after state checks.
 
-These documentation changes improve traceability and test coverage.
+These documentation changes improve traceability and planned test coverage.
 They do not establish that the application is secure. The remaining
 work includes implementing and validating mitigations and investigating
 the unconfirmed threats.
 
 ## References
-
 - OWASP SAMM — Threat Assessment:
   https://owaspsamm.org/model/design/threat-assessment/
 - OWASP SAMM — Architecture Design:
   https://owaspsamm.org/model/design/secure-architecture/stream-a/
-- Local evidence: architecture-v2.md, threat-register.md,
-  invariants.md, zap-summary.md, and peer-review-received.md.
+- - Local evidence: architecture-v2.md, threat-register.md, invariants.md, zap-summary.md, peer-review-received.md, and [dispositions.md](dispositions.md).
